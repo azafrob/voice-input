@@ -29,6 +29,8 @@ type Answer =
 	| { readonly type: "done"; readonly run: number }
 	| { readonly type: "error"; readonly run: number; readonly text: string };
 
+/** The languages the model knows. */
+const SPOKEN: readonly Spoken[] = ["en", "es", "it", "pt"];
 /** While the person types, the words wait this long: writing them would move the caret. */
 const TYPING_MS = 1000;
 /** The language heard last in this browser: the first guess of the next dictation. */
@@ -250,7 +252,8 @@ function lastLanguage(): Spoken {
 	} catch {
 		// No storage: the browser's language.
 	}
-	return (last ?? navigator.language).startsWith("es") ? "es" : "en";
+	const tag = last ?? navigator.language;
+	return SPOKEN.find((lang) => tag.startsWith(lang)) ?? "en";
 }
 
 function keepLanguage(lang: Spoken): void {

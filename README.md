@@ -1,9 +1,10 @@
 # Voice input
 
-Dictate into the message box. Tap the microphone beside Send, speak Spanish or English, and the words appear in the
+Dictate into the message box. Tap the microphone beside Send, speak English, Spanish, Italian or Portuguese, and the words appear in the
 composer as you talk. Tap again to stop, read it over, and send it yourself with Enter: the plugin never sends.
 
-- **Language**: your settings, Voice input: Automatic (heard in the first two seconds of speech), Spanish or English.
+- **Language**: your settings, Voice input: Automatic (heard in the first two seconds of speech), English, Spanish, Italian
+  or Portuguese.
   One language per dictation.
 - **Loading**, your settings, per device: load the model at the tap (default), when pointing at the microphone or when
   opening a conversation; keep it unused for 5 minutes (default), 15, 30, 60 or while the page is open.
@@ -17,7 +18,7 @@ The microphone needs `https://` or `localhost`. Sending, or leaving the conversa
 
 | File in `assets/` | What |
 | --- | --- |
-| `en-es-it-pt.tzf.gz` | TinyASR's Spanish and English model (also Italian and Portuguese, not offered) |
+| `en-es-it-pt.tzf.gz` | TinyASR's English, Spanish, Italian and Portuguese model |
 | `silero_vad.onnx.gz` | Silero VAD: speech and pauses |
 | `tinylid.bin.gz` | tinylid: which language is spoken |
 | `tinyasr.wasm`, `tinyasr-relaxed.wasm` | the recognizer, for browsers without and with relaxed SIMD |

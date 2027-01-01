@@ -1,8 +1,8 @@
-// The recognizer, off the page's thread: TinyASR (WebAssembly) with its Spanish and English model, Silero VAD for the
+// The recognizer, off the page's thread: TinyASR (WebAssembly) with its English, Spanish, Italian and Portuguese model, Silero VAD for the
 // pauses, and tinylid for the language. One dictation ("run") at a time.
 //
 //   in   { type: "load" }                          load the models ahead of a dictation
-//        { type: "start", run, lang, auto }   lang: "es" | "en"; auto: lang is a first guess, the speech decides
+//        { type: "start", run, lang, auto }   lang: "en" | "es" | "it" | "pt"; auto: lang is a first guess, the speech decides
 //        { type: "audio", run, pcm }          16 kHz mono floats
 //        { type: "stop", run }                transcribe what is left
 //        { type: "cancel", run }              forget it
@@ -214,14 +214,14 @@ function session(lang) {
 
 const push = (pcm) => withFloats(pcm, (p) => parse(x.tinyasr_session_push(now.session, p, pcm.length)));
 
-/** Which of the two languages `audio` is in, once it has `least` samples of speech. */
+/** Which of the four languages `audio` is in, once it has `least` samples of speech. */
 function heardLanguage(audio, least) {
 	return withFloats(audio, (a) => {
 		const speech = x.tinyasr_alloc(audio.length * 4);
 		try {
 			const length = Number(x.tinylid_speech(lid, a, audio.length, speech));
 			if (length < least) return undefined;
-			return withBytes(new TextEncoder().encode("en,es\0"), (candidates) =>
+			return withBytes(new TextEncoder().encode("en,es,it,pt\0"), (candidates) =>
 				withBytes(new Uint8Array(32), (out) =>
 					x.tinylid_detect(lid, speech, length, candidates, out, 32, 0) === 1 ? text(out) : undefined,
 				),

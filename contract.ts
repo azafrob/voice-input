@@ -4,7 +4,7 @@ import { lit, type Static, union } from "@earendil-works/pi-roam/v1";
 import { voiceInputPlugin } from "./plugin.ts";
 
 /** The language spoken: one, or the one heard in the first seconds of each dictation. */
-export const Language = union([lit("auto"), lit("es"), lit("en")]);
+export const Language = union([lit("auto"), lit("es"), lit("en"), lit("it"), lit("pt")]);
 export type Language = Static<typeof Language>;
 
 /** The person's language, in every conversation and on every browser. */

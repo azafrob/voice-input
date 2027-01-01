@@ -9,7 +9,7 @@ import { type Language, LanguagePreference } from "./contract.ts";
 import { device, KEEPS, type Keep, PRELOADS, type Preload } from "./device.ts";
 import { messages } from "./messages.ts";
 
-const LANGUAGES: readonly Language[] = ["auto", "es", "en"];
+const LANGUAGES: readonly Language[] = ["auto", "es", "en", "it", "pt"];
 
 export function VoiceInputSection() {
 	const { t } = useMessages(messages);
