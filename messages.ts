@@ -1,0 +1,48 @@
+// The plugin's texts people read: the microphone, what can go wrong with it, the settings.
+
+import { voiceInputPlugin } from "./plugin.ts";
+
+export const messages = voiceInputPlugin.messages({
+	en: {
+		section: "Voice input",
+		start: "Dictate",
+		stop: "Stop dictating",
+		loading: "Listening; loading the speech model…",
+		listening: "Listening",
+		listeningIn: (language: string) => `Listening (${language})`,
+		finishing: "Writing the last words…",
+		language: "Language",
+		auto: "Automatic",
+		es: "Spanish",
+		en: "English",
+		autoNote: "The language is recognized from the first two seconds of each dictation. One language per dictation.",
+		fixedNote: "Every dictation is taken to be in this language.",
+		privacy: "Speech is recognized in this browser. The audio is not sent anywhere.",
+		denied: "The browser doesn't allow the microphone here. Allow it for this page and try again.",
+		missing: "No microphone was found.",
+		unsupported: "The microphone only works over https:// or on localhost.",
+		lost: "The microphone was disconnected.",
+		failed: (why: string) => `Dictation failed: ${why}`,
+	},
+	de: {
+		section: "Spracheingabe",
+		start: "Diktieren",
+		stop: "Diktat beenden",
+		loading: "Hört zu; das Sprachmodell wird geladen…",
+		listening: "Hört zu",
+		listeningIn: (language: string) => `Hört zu (${language})`,
+		finishing: "Schreibt die letzten Wörter…",
+		language: "Sprache",
+		auto: "Automatisch",
+		es: "Spanisch",
+		en: "Englisch",
+		autoNote: "Die Sprache wird in den ersten zwei Sekunden jedes Diktats erkannt. Eine Sprache pro Diktat.",
+		fixedNote: "Jedes Diktat gilt als in dieser Sprache gesprochen.",
+		privacy: "Die Sprache wird in diesem Browser erkannt. Der Ton wird nirgendwohin gesendet.",
+		denied: "Der Browser erlaubt das Mikrofon hier nicht. Erlaube es für diese Seite und versuche es noch einmal.",
+		missing: "Kein Mikrofon gefunden.",
+		unsupported: "Das Mikrofon funktioniert nur über https:// oder auf localhost.",
+		lost: "Das Mikrofon wurde getrennt.",
+		failed: (why: string) => `Das Diktat ist fehlgeschlagen: ${why}`,
+	},
+});

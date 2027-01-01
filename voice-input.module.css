@@ -1,0 +1,26 @@
+.button[data-voice-input="listening"] {
+	color: #d92d20;
+	animation: pulse 1.6s ease-in-out infinite;
+}
+
+.button[data-voice-input="loading"],
+.button[data-voice-input="finishing"] {
+	animation: pulse 0.9s ease-in-out infinite;
+}
+
+.trouble {
+	color: #d92d20;
+	font-size: 0.8125rem;
+}
+
+@keyframes pulse {
+	50% {
+		opacity: 0.45;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.button[data-voice-input] {
+		animation: none;
+	}
+}
