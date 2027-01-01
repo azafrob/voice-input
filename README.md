@@ -5,6 +5,8 @@ composer as you talk. Tap again to stop, read it over, and send it yourself with
 
 - **Language**: your settings, Voice input: Automatic (heard in the first two seconds of speech), Spanish or English.
   One language per dictation.
+- **Loading**, your settings, per device: load the model at the tap (default), when pointing at the microphone or when
+  opening a conversation; keep it unused for 5 minutes (default), 15, 30, 60 or while the page is open.
 - **Punctuation, capitals and accents** come from the model; Silero VAD finds the pauses that end a sentence.
 - **Your text stays yours**: what was written before is kept, and what you correct while dictating is not overwritten.
 - **Private**: speech is recognized in the browser; no audio leaves it. The models (38 MB) are served by your own Pi.

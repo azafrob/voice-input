@@ -2,6 +2,7 @@
 // belongs to the composer it was started in (`key`).
 
 import { ASSET_PATH, type Language } from "./contract.ts";
+import { device } from "./device.ts";
 import { type Microphone, openMicrophone } from "./microphone.ts";
 import { type Field, Placement, type Word } from "./placement.ts";
 
@@ -28,8 +29,6 @@ type Answer =
 	| { readonly type: "done"; readonly run: number }
 	| { readonly type: "error"; readonly run: number; readonly text: string };
 
-/** The recognizer holds about 200 MB: it goes once nobody dictated for this long. */
-const IDLE_MS = 5 * 60_000;
 /** While the person types, the words wait this long: writing them would move the caret. */
 const TYPING_MS = 1000;
 /** The language heard last in this browser: the first guess of the next dictation. */
@@ -62,6 +61,13 @@ export const dictation = {
 	subscribe(listener: () => void): () => void {
 		listeners.add(listener);
 		return () => void listeners.delete(listener);
+	},
+
+	/** Loads the recognizer ahead of a dictation. */
+	preload(): void {
+		if (worker !== undefined) return;
+		recognizer().postMessage({ type: "load" });
+		if (current === undefined) rest();
 	},
 
 	/** Starts in composer `key`, whose text is `field`. Call in the tap. */
@@ -145,11 +151,17 @@ function fail(trouble: Trouble): void {
 	set({ ...state, phase: "off", trouble });
 }
 
-/** Lets the recognizer go once it has been idle. */
+/** Lets the recognizer, about 200 MB, go once it has been idle as long as this device keeps it. */
 function rest(): void {
 	clearTimeout(idle);
-	idle = setTimeout(endWorker, IDLE_MS);
+	const { keep } = device.read();
+	if (keep !== "always") idle = setTimeout(endWorker, Number(keep) * 60_000);
 }
+
+// Another time to keep it counts from now, unless a dictation is on.
+device.subscribe(() => {
+	if (current === undefined) rest();
+});
 
 function endWorker(): void {
 	worker?.terminate();

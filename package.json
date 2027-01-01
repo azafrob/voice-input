@@ -1,6 +1,6 @@
 {
 	"name": "deck-voice-input",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "Dictate into the message box: tap the microphone, speak English or Spanish, and the words appear in the composer as you talk. Tap again to stop, then send it yourself. Speech is recognized in the browser with TinyASR; no audio leaves it.",
 	"keywords": [
 		"pi-roam-plugin"

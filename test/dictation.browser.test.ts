@@ -168,3 +168,24 @@ it("keeps the language chosen in the person's settings", { skip: BROWSER_SKIP },
 	await browser.wait("document.querySelector('[data-voice-input-language=es]') !== null");
 	assert.deepEqual(browser.errors, []);
 });
+
+it("loads the model ahead, as this device is set to", { skip: BROWSER_SKIP }, async (t) => {
+	const { page, browser, path, phase } = await opened();
+	t.after(() => page.close(context));
+	const settings = `${path}${path.includes("?") ? "&" : "?"}modal=pi.chrome.me/voice-input`;
+	await page.open(settings);
+	await browser.wait("document.querySelector('[data-voice-input-preload=tap]') !== null");
+	await browser.wait("document.querySelector('[data-voice-input-keep=\"5\"]') !== null");
+	await browser.evaluate(
+		`localStorage.setItem('deck.voice-input.device', JSON.stringify({ preload: "open", keep: "always" }))`,
+	);
+	await page.open(path);
+	await phase("off");
+	// The model is asked for without a tap.
+	await browser.wait(`performance.getEntriesByType("resource").some((e) => e.name.includes("worker.js"))`);
+	await browser.click(BUTTON);
+	await phase("listening");
+	await browser.click(BUTTON);
+	await phase("off");
+	assert.deepEqual(browser.errors, []);
+});

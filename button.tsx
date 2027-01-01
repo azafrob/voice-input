@@ -7,6 +7,7 @@ import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
 import type { ComposerButtonProps } from "@earendil-works/pi-roam/v1/web/transcript";
 import { useEffect, useSyncExternalStore } from "react";
 import { LanguagePreference } from "./contract.ts";
+import { device } from "./device.ts";
 import { dictation } from "./dictation.ts";
 import { MicIcon, StopIcon } from "./icons.tsx";
 import { messages } from "./messages.ts";
@@ -26,9 +27,16 @@ export function VoiceInputButton({ where }: ComposerButtonProps) {
 	const state = useSyncExternalStore(dictation.subscribe, dictation.read);
 	const actions = Composer.useActions();
 	const { empty, disabled, readOnly } = Composer.useStatus();
+	const { preload } = useSyncExternalStore(device.subscribe, device.read);
 	const key = keyOf(where);
 	const phase = state.key === key ? state.phase : "off";
 
+	useEffect(() => {
+		if (preload === "open") dictation.preload();
+	}, [preload]);
+	const near = () => {
+		if (preload === "hover") dictation.preload();
+	};
 	// Leaving the composer ends its dictation.
 	useEffect(() => () => dictation.cancel(key), [key]);
 	// Sent, or cleared: what was said belongs to that message.
@@ -75,6 +83,8 @@ export function VoiceInputButton({ where }: ComposerButtonProps) {
 						disabled={phase === "finishing" || (phase === "off" && (disabled || readOnly))}
 						hierarchy="tertiary"
 						onClick={press}
+						onFocus={near}
+						onPointerEnter={near}
 					/>
 				}
 			>

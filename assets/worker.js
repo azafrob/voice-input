@@ -1,7 +1,8 @@
 // The recognizer, off the page's thread: TinyASR (WebAssembly) with its Spanish and English model, Silero VAD for the
 // pauses, and tinylid for the language. One dictation ("run") at a time.
 //
-//   in   { type: "start", run, lang, auto }   lang: "es" | "en"; auto: lang is a first guess, the speech decides
+//   in   { type: "load" }                          load the models ahead of a dictation
+//        { type: "start", run, lang, auto }   lang: "es" | "en"; auto: lang is a first guess, the speech decides
 //        { type: "audio", run, pcm }          16 kHz mono floats
 //        { type: "stop", run }                transcribe what is left
 //        { type: "cancel", run }              forget it
@@ -42,26 +43,30 @@ self.onmessage = ({ data }) => {
 		if (now?.run === data.run) end();
 		return;
 	}
-	jobs.push(data);
-	if (data.type === "start") {
-		if (!loading && !ready) {
-			loading = true;
-			load().then(
-				() => {
-					ready = true;
-					self.postMessage({ type: "ready" });
-					tick();
-				},
-				(error) => {
-					loading = false;
-					jobs.length = 0;
-					self.postMessage({ type: "error", run: data.run, text: String(error?.message ?? error) });
-				},
-			);
-		}
-	}
+	if (data.type !== "load") jobs.push(data);
+	if (data.type === "load" || data.type === "start") begin();
 	tick();
 };
+
+/** Loads the models, once. */
+function begin() {
+	if (loading || ready) return;
+	loading = true;
+	load().then(
+		() => {
+			ready = true;
+			self.postMessage({ type: "ready" });
+			tick();
+		},
+		(error) => {
+			loading = false;
+			// A dictation waiting for them is told; without one, its start tries again.
+			const waiting = jobs.find((job) => job.type === "start");
+			jobs.length = 0;
+			if (waiting) self.postMessage({ type: "error", run: waiting.run, text: String(error?.message ?? error) });
+		},
+	);
+}
 
 /** Does the next job, a task of its own, so that audio that came meanwhile is taken in one piece. */
 function tick() {
